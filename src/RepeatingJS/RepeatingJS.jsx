@@ -440,37 +440,55 @@ export const RepeatingJS = () => {
   //   console.log(isIsomorphic("paper", "title")); // true
   //   console.log(isIsomorphic("badc", "baba")); // false
 
-  function isPalindrome(str) {
-    let newStr = "";
+  //   function isPalindrome(str) {
+  //     let newStr = "";
 
-    for (let i = 0; i < str.length; i += 1) {
-      if (
-        str[i].toLowerCase() !== str[i].toUpperCase() ||
-        (!Number.isNaN(Number(str[i])) && str[i] !== " ")
-      ) {
-        newStr += str[i];
-      }
-    }
-    newStr = newStr.toLowerCase();
+  //     for (let i = 0; i < str.length; i += 1) {
+  //       if (
+  //         str[i].toLowerCase() !== str[i].toUpperCase() ||
+  //         (!Number.isNaN(Number(str[i])) && str[i] !== " ")
+  //       ) {
+  //         newStr += str[i];
+  //       }
+  //     }
+  //     newStr = newStr.toLowerCase();
 
-    for (
-      let left = 0, rigth = newStr.length - 1;
-      left < rigth;
-      left += 1, rigth -= 1
-    ) {
-      if (newStr[left] !== newStr[rigth]) {
-        return false;
+  //     for (
+  //       let left = 0, rigth = newStr.length - 1;
+  //       left < rigth;
+  //       left += 1, rigth -= 1
+  //     ) {
+  //       if (newStr[left] !== newStr[rigth]) {
+  //         return false;
+  //       }
+  //     }
+  //     return true;
+  //   }
+
+  //   console.log(isPalindrome("A man, a plan, a canal: Panama"));
+  //   // true
+
+  //   console.log(isPalindrome("race a car"));
+  //   // false
+
+  //   console.log(isPalindrome(" 12321"));
+  //   // true
+
+  function containsDuplicate(arr) {
+    const set = new Set();
+    for (let i = 0; i < arr.length; i += 1) {
+      if (set.has(arr[i])) {
+        return true;
       }
+      set.add(arr[i]);
     }
-    return true;
+    return false;
   }
 
-  console.log(isPalindrome("A man, a plan, a canal: Panama"));
-  // true
+  console.log(containsDuplicate([1, 2, 3, 1])); // true
 
-  console.log(isPalindrome("race a car"));
-  // false
+  console.log(containsDuplicate([1, 2, 3, 4])); // false
 
-  console.log(isPalindrome(" 12321"));
-  // true
+  console.log(containsDuplicate([1, 1, 1, 3, 3, 4]));
+  console.log(containsDuplicate([])); // true
 };
