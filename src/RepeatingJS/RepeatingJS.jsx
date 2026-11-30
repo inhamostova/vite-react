@@ -251,10 +251,8 @@ export const RepeatingJS = () => {
   //   console.log(longestConsecutive([1, 2, 0, 1]));
   //   // 3
   //   // Послідовність: 0, 1, 2
-
   //   function moveZeros(arr) {
   //     const map = new Map();
-
   //     for (let i = 0; i < arr.length; i += 1) {
   //       if (map.has(0) && arr[i] === 0) {
   //         map.get(0).push(arr[i]);
@@ -264,20 +262,16 @@ export const RepeatingJS = () => {
   //         map.set(arr[i] === 0 ? 0 : "other", [arr[i]]);
   //       }
   //     }
-
   //     return [...(map.get("other") ?? []), ...(map.get(0) ?? [])];
   //   }
-
   //   function moveZeros(arr) {
   //     const arr1 = [];
   //     const arr2 = [];
-
   //     for (const num of arr) {
   //       num === 0 ? arr1.push(num) : arr2.push(num);
   //     }
   //     return [...arr2, ...arr1];
   //   }
-
   //   function moveZeros(arr) {
   //     let j = 0;
   //     for (let i = 0; i < arr.length; i += 1) {
@@ -291,24 +285,19 @@ export const RepeatingJS = () => {
   //     }
   //     return arr;
   //   }
-
   //   console.log(moveZeros([0, 1, 0, 3, 12]));
   //   // [1, 3, 12, 0, 0]
-
   //   console.log(moveZeros([0, 0, 1]));
   //   // [1, 0, 0]
-
   //   console.log(moveZeros([1, 2, 3]));
   //   // [1, 2, 3]
   //   console.log(moveZeros([0, 0, 0]));
   //   // [0, 0, 0]
-
   //   function isPalindrome(str) {
   //     if (str.length === 0) return true;
   //     const newStr = str.toLowerCase().split("").reverse().join("");
   //     return newStr === str.toLowerCase();
   //   }
-
   //   function isPalindrome(str) {
   //     const normalizedStr = str.toLowerCase();
   //     for (
@@ -324,18 +313,15 @@ export const RepeatingJS = () => {
   //     }
   //     return true;
   //   }
-
   //   console.log(isPalindrome("madam")); // true
   //   console.log(isPalindrome("racecar")); // true
   //   console.log(isPalindrome("hello")); // false
   //   console.log(isPalindrome("level")); // true
   //   console.log(isPalindrome("LeVvel"));
   //   console.log(isPalindrome(""));
-
   //   function intersection(arr1, arr2) {
   //     const set = new Set(arr1);
   //     const result = new Set();
-
   //     for (let i = 0; i < arr2.length; i += 1) {
   //       if (set.has(arr2[i])) {
   //         result.add(arr2[i]);
@@ -343,24 +329,18 @@ export const RepeatingJS = () => {
   //     }
   //     return [...result];
   //   }
-
   //   console.log(intersection([1, 2, 2, 1], [2, 2]));
   //   // [2]
-
   //   console.log(intersection([4, 9, 5], [9, 4, 9, 8, 4]));
   //   // [9, 4]
-
   //   console.log(intersection([1, 2, 3], [4, 5, 6]));
   //   // []
-
   //   function sameFrequency(num1, num2) {
   //     const map1 = new Map();
   //     const map2 = new Map();
   //     const str1 = String(num1);
   //     const str2 = String(num2);
-
   //     if (str1.length !== str2.length) return false;
-
   //     for (let i = 0; i < str1.length; i += 1) {
   //       if (map1.has(str1[i])) {
   //         map1.set(str1[i], map1.get(str1[i]) + 1);
@@ -373,7 +353,6 @@ export const RepeatingJS = () => {
   //         map2.set(str2[i], 1);
   //       }
   //     }
-
   //     for (let i = 0; i < str1.length; i += 1) {
   //       if (!map2.has(str1[i]) || map2.get(str1[i]) !== map1.get(str1[i])) {
   //         return false;
@@ -385,9 +364,7 @@ export const RepeatingJS = () => {
   //     const map = new Map();
   //     const str1 = String(num1);
   //     const str2 = String(num2);
-
   //     if (str1.length !== str2.length) return false;
-
   //     for (let i = 0; i < str1.length; i += 1) {
   //       if (map.has(str1[i])) {
   //         map.set(str1[i], map.get(str1[i]) + 1);
@@ -395,54 +372,43 @@ export const RepeatingJS = () => {
   //         map.set(str1[i], 1);
   //       }
   //     }
-
   //     for (let i = 0; i < str2.length; i += 1) {
   //       if (!map.has(str2[i]) || map.get(str2[i]) === 0) {
   //         return false;
   //       }
   //       map.set(str2[i], map.get(str2[i]) - 1);
   //     }
-
   //     return true;
   //   }
-
   //   console.log(sameFrequency(182, 281)); // true
   //   console.log(sameFrequency(3589578, 5879385)); // true
   //   console.log(sameFrequency(34, 14)); // false
   //   console.log(sameFrequency(22, 222)); // false
-
   //   function isIsomorphic(s, t) {
   //     const map1 = new Map();
   //     const map2 = new Map();
-
   //     if (s.length !== t.length) return false;
-
   //     for (let i = 0; i < s.length; i += 1) {
   //       if (map1.has(s[i]) && map1.get(s[i]) !== t[i]) {
   //         return false;
   //       } else {
   //         map1.set(s[i], t[i]);
   //       }
-
   //       if (map2.has(t[i]) && map2.get(t[i]) !== s[i]) {
   //         return false;
   //       } else {
   //         map2.set(t[i], s[i]);
   //       }
   //     }
-
   //     return true;
   //   }
-
   //   console.log(isIsomorphic("ab", "cc")); // false
   //   console.log(isIsomorphic("egg", "add")); // true
   //   console.log(isIsomorphic("foo", "bar")); // false
   //   console.log(isIsomorphic("paper", "title")); // true
   //   console.log(isIsomorphic("badc", "baba")); // false
-
   //   function isPalindrome(str) {
   //     let newStr = "";
-
   //     for (let i = 0; i < str.length; i += 1) {
   //       if (
   //         str[i].toLowerCase() !== str[i].toUpperCase() ||
@@ -452,7 +418,6 @@ export const RepeatingJS = () => {
   //       }
   //     }
   //     newStr = newStr.toLowerCase();
-
   //     for (
   //       let left = 0, rigth = newStr.length - 1;
   //       left < rigth;
@@ -464,31 +429,47 @@ export const RepeatingJS = () => {
   //     }
   //     return true;
   //   }
-
   //   console.log(isPalindrome("A man, a plan, a canal: Panama"));
   //   // true
-
   //   console.log(isPalindrome("race a car"));
   //   // false
-
   //   console.log(isPalindrome(" 12321"));
   //   // true
+  //   function containsDuplicate(arr) {
+  //     const set = new Set();
+  //     for (let i = 0; i < arr.length; i += 1) {
+  //       if (set.has(arr[i])) {
+  //         return true;
+  //       }
+  //       set.add(arr[i]);
+  //     }
+  //     return false;
+  //   }
+  //   console.log(containsDuplicate([1, 2, 3, 1])); // true
+  //   console.log(containsDuplicate([1, 2, 3, 4])); // false
+  //   console.log(containsDuplicate([1, 1, 1, 3, 3, 4]));
+  //   console.log(containsDuplicate([])); // true
 
-  function containsDuplicate(arr) {
-    const set = new Set();
-    for (let i = 0; i < arr.length; i += 1) {
-      if (set.has(arr[i])) {
-        return true;
-      }
-      set.add(arr[i]);
+  function findMaxAverage(arr, k) {
+    let currentSum = arr[0];
+
+    for (let i = 1; i < k; i += 1) {
+      currentSum += arr[i];
     }
-    return false;
+
+    let maxSum = currentSum;
+
+    for (let i = 0, j = k; j < arr.length; i += 1, j += 1) {
+      currentSum = currentSum - arr[i] + arr[j];
+      maxSum = currentSum > maxSum ? currentSum : maxSum;
+    }
+
+    return maxSum / k;
   }
 
-  console.log(containsDuplicate([1, 2, 3, 1])); // true
+  console.log(findMaxAverage([1, 12, -5, -6, 50, 3], 4));
+  // 12.75
 
-  console.log(containsDuplicate([1, 2, 3, 4])); // false
-
-  console.log(containsDuplicate([1, 1, 1, 3, 3, 4]));
-  console.log(containsDuplicate([])); // true
+  console.log(findMaxAverage([5], 1));
+  // 5
 };
