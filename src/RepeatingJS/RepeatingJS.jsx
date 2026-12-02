@@ -450,10 +450,33 @@ export const RepeatingJS = () => {
   //   console.log(containsDuplicate([1, 1, 1, 3, 3, 4]));
   //   console.log(containsDuplicate([])); // true
 
-  function findMaxAverage(arr, k) {
-    let currentSum = arr[0];
+  //   function findMaxAverage(arr, k) {
+  //     let currentSum = arr[0];
 
-    for (let i = 1; i < k; i += 1) {
+  //     for (let i = 1; i < k; i += 1) {
+  //       currentSum += arr[i];
+  //     }
+
+  //     let maxSum = currentSum;
+
+  //     for (let i = 0, j = k; j < arr.length; i += 1, j += 1) {
+  //       currentSum = currentSum - arr[i] + arr[j];
+  //       maxSum = currentSum > maxSum ? currentSum : maxSum;
+  //     }
+
+  //     return maxSum / k;
+  //   }
+
+  //   console.log(findMaxAverage([1, 12, -5, -6, 50, 3], 4));
+  //   // 12.75
+
+  //   console.log(findMaxAverage([5], 1));
+  //   // 5
+
+  function maxSumSubarray(arr, k) {
+    let currentSum = 0;
+
+    for (let i = 0; i < k; i += 1) {
       currentSum += arr[i];
     }
 
@@ -464,12 +487,16 @@ export const RepeatingJS = () => {
       maxSum = currentSum > maxSum ? currentSum : maxSum;
     }
 
-    return maxSum / k;
+    return maxSum;
   }
 
-  console.log(findMaxAverage([1, 12, -5, -6, 50, 3], 4));
-  // 12.75
+  console.log(maxSumSubarray([2, 1, 5, 1, 3, 2], 3));
+  // 9
 
-  console.log(findMaxAverage([5], 1));
-  // 5
+  console.log(maxSumSubarray([2, 3, 4, 1, 5], 2));
+  // 7
+
+  console.log(maxSumSubarray([1, 1, 1, 1], 2));
+  // 2
+  console.log(maxSumSubarray([-5, -2, -8, -1], 2));
 };
