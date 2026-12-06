@@ -485,15 +485,12 @@ export const RepeatingJS = () => {
   //   // 2
   //   console.log(maxSumSubarray([-5, -2, -8, -1], 2));
   // Задача: Minimum Size Subarray Sum
-
   //   function minSubArrayLen(target, nums) {
   //     let total = 0;
   //     let left = 0;
   //     let minSubArrayLen;
-
   //     for (let right = 0; right < nums.length; right += 1) {
   //       total += nums[right];
-
   //       while (total >= target) {
   //         minSubArrayLen = Math.min(minSubArrayLen ?? Infinity, right - left + 1);
   //         total -= nums[left];
@@ -502,7 +499,6 @@ export const RepeatingJS = () => {
   //     }
   //     return minSubArrayLen ?? 0;
   //   }
-
   //   console.log(minSubArrayLen(7, [2, 3, 1, 2, 4, 3]));
   //   // 2
   //   console.log(minSubArrayLen(4, [1, 4, 4]));
@@ -510,28 +506,46 @@ export const RepeatingJS = () => {
   //   console.log(minSubArrayLen(5, [2, 4, 1, 1, 0, 3]));
   //   console.log(minSubArrayLen(11, [1, 1, 1, 1, 1]));
   //   // 0
-
   // Maximum Sum of Subarray of Size K
+  //   function maxSumSubarray(arr, k) {
+  //     let currentSum = 0;
+  //     for (let i = 0; i < k; i += 1) {
+  //       currentSum += arr[i];
+  //     }
+  //     let maxSum = currentSum;
+  //     for (let i = 0, j = k; j < arr.length; i += 1, j += 1) {
+  //       currentSum = currentSum - arr[i] + arr[j];
+  //       maxSum = currentSum > maxSum ? currentSum : maxSum;
+  //     }
+  //     return maxSum;
+  //   }
+  //   console.log(maxSumSubarray([2, 1, 5, 1, 3, 2], 3)); // 9
+  //   console.log(maxSumSubarray([2, 3, 4, 1, 5], 2)); // 7
+  //   console.log(maxSumSubarray([1, 2, 3, 4, 5], 1)); // 5
+  // longestUniqueSubarray;
 
-  function maxSumSubarray(arr, k) {
-    let currentSum = 0;
+  function longestUniqueSubarray(arr) {
+    const set = new Set();
+    let maxLenghtSubarray = 0;
+    let left = 0;
 
-    for (let i = 0; i < k; i += 1) {
-      currentSum += arr[i];
+    for (let right = 0; right < arr.length; right += 1) {
+      while (set.has(arr[right])) {
+        set.delete(arr[left]);
+        left += 1;
+      }
+
+      set.add(arr[right]);
+      maxLenghtSubarray =
+        set.size > maxLenghtSubarray ? set.size : maxLenghtSubarray;
     }
 
-    let maxSum = currentSum;
-
-    for (let i = 0, j = k; j < arr.length; i += 1, j += 1) {
-      currentSum = currentSum - arr[i] + arr[j];
-
-      maxSum = currentSum > maxSum ? currentSum : maxSum;
-    }
-
-    return maxSum;
+    return maxLenghtSubarray;
   }
 
-  console.log(maxSumSubarray([2, 1, 5, 1, 3, 2], 3)); // 9
-  console.log(maxSumSubarray([2, 3, 4, 1, 5], 2)); // 7
-  console.log(maxSumSubarray([1, 2, 3, 4, 5], 1)); // 5
+  console.log(longestUniqueSubarray([1, 2, 3, 1, 2, 4])); // 4
+  console.log(longestUniqueSubarray([1, 1, 1, 1])); // 1
+  console.log(longestUniqueSubarray([1, 2, 3, 4])); // 4
+  console.log(longestUniqueSubarray([])); // 0
+  console.log(longestUniqueSubarray([1, 2, 3, 5, 8, 3, 2, 7]));
 };
