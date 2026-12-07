@@ -523,29 +523,57 @@ export const RepeatingJS = () => {
   //   console.log(maxSumSubarray([2, 3, 4, 1, 5], 2)); // 7
   //   console.log(maxSumSubarray([1, 2, 3, 4, 5], 1)); // 5
   // longestUniqueSubarray;
+  //   function longestUniqueSubarray(arr) {
+  //     const set = new Set();
+  //     let maxLenghtSubarray = 0;
+  //     let left = 0;
+  //     for (let right = 0; right < arr.length; right += 1) {
+  //       while (set.has(arr[right])) {
+  //         set.delete(arr[left]);
+  //         left += 1;
+  //       }
+  //       set.add(arr[right]);
+  //       maxLenghtSubarray =
+  //         set.size > maxLenghtSubarray ? set.size : maxLenghtSubarray;
+  //     }
+  //     return maxLenghtSubarray;
+  //   }
+  //   console.log(longestUniqueSubarray([1, 2, 3, 1, 2, 4])); // 4
+  //   console.log(longestUniqueSubarray([1, 1, 1, 1])); // 1
+  //   console.log(longestUniqueSubarray([1, 2, 3, 4])); // 4
+  //   console.log(longestUniqueSubarray([])); // 0
+  //   console.log(longestUniqueSubarray([1, 2, 3, 5, 8, 3, 2, 7]));
 
-  function longestUniqueSubarray(arr) {
-    const set = new Set();
-    let maxLenghtSubarray = 0;
+  // longestOnes;
+
+  function longestOnes(arr, k) {
+    let countZero = 0;
     let left = 0;
+    let maxRes = 0;
 
     for (let right = 0; right < arr.length; right += 1) {
-      while (set.has(arr[right])) {
-        set.delete(arr[left]);
+      if (arr[right] === 0) {
+        countZero += 1;
+      }
+      while (countZero > k) {
+        if (arr[left] === 0) {
+          countZero -= 1;
+        }
         left += 1;
       }
 
-      set.add(arr[right]);
-      maxLenghtSubarray =
-        set.size > maxLenghtSubarray ? set.size : maxLenghtSubarray;
+      maxRes = right - left + 1 > maxRes ? right - left + 1 : maxRes;
     }
-
-    return maxLenghtSubarray;
+    return maxRes;
   }
 
-  console.log(longestUniqueSubarray([1, 2, 3, 1, 2, 4])); // 4
-  console.log(longestUniqueSubarray([1, 1, 1, 1])); // 1
-  console.log(longestUniqueSubarray([1, 2, 3, 4])); // 4
-  console.log(longestUniqueSubarray([])); // 0
-  console.log(longestUniqueSubarray([1, 2, 3, 5, 8, 3, 2, 7]));
+  console.log(longestOnes([1, 1, 0, 0, 1, 1, 1, 0, 1], 2)); // 7
+
+  console.log(longestOnes([1, 0, 1, 1, 0, 1], 1)); // 4
+
+  console.log(longestOnes([0, 0, 0, 0], 2)); // 2
+
+  console.log(longestOnes([1, 1, 1, 1], 0)); // 4
+
+  console.log(longestOnes([0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0], 2));
 };
