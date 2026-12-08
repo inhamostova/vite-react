@@ -543,37 +543,73 @@ export const RepeatingJS = () => {
   //   console.log(longestUniqueSubarray([1, 2, 3, 4])); // 4
   //   console.log(longestUniqueSubarray([])); // 0
   //   console.log(longestUniqueSubarray([1, 2, 3, 5, 8, 3, 2, 7]));
-
   // longestOnes;
+  //   function longestOnes(arr, k) {
+  //     let countZero = 0;
+  //     let left = 0;
+  //     let maxRes = 0;
+  //     for (let right = 0; right < arr.length; right += 1) {
+  //       if (arr[right] === 0) {
+  //         countZero += 1;
+  //       }
+  //       while (countZero > k) {
+  //         if (arr[left] === 0) {
+  //           countZero -= 1;
+  //         }
+  //         left += 1;
+  //       }
+  //       maxRes = right - left + 1 > maxRes ? right - left + 1 : maxRes;
+  //     }
+  //     return maxRes;
+  //   }
+  //   console.log(longestOnes([1, 1, 0, 0, 1, 1, 1, 0, 1], 2)); // 7
+  //   console.log(longestOnes([1, 0, 1, 1, 0, 1], 1)); // 4
+  //   console.log(longestOnes([0, 0, 0, 0], 2)); // 2
+  //   console.log(longestOnes([1, 1, 1, 1], 0)); // 4
+  //   console.log(longestOnes([0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0], 2));
+  // sortedSquares;
 
-  function longestOnes(arr, k) {
-    let countZero = 0;
+  //   function sortedSquares(arr) {
+  //     return arr.map((item) => item ** 2).sort((a, b) => a - b);
+  //   }
+  //   function sortedSquares(arr) {
+  //     const res = [];
+  //     let j = 0;
+
+  //     for (let i = arr.length - 1; i >= j; i -= 1) {
+  //       while (arr[j] ** 2 > arr[i] ** 2) {
+  //         res.push(arr[j] ** 2);
+  //         j += 1;
+  //       }
+  //       res.push(arr[i] ** 2);
+  //     }
+  //     return res.reverse();
+  //   }
+  function sortedSquares(arr) {
+    const res = new Array(arr.length);
     let left = 0;
-    let maxRes = 0;
+    let right = arr.length - 1;
 
-    for (let right = 0; right < arr.length; right += 1) {
-      if (arr[right] === 0) {
-        countZero += 1;
-      }
-      while (countZero > k) {
-        if (arr[left] === 0) {
-          countZero -= 1;
-        }
+    for (let i = arr.length - 1; i >= 0; i -= 1) {
+      if (arr[left] ** 2 > arr[right] ** 2) {
+        res[i] = arr[left] ** 2;
         left += 1;
+      } else {
+        res[i] = arr[right] ** 2;
+        right -= 1;
       }
-
-      maxRes = right - left + 1 > maxRes ? right - left + 1 : maxRes;
     }
-    return maxRes;
+
+    return res;
   }
 
-  console.log(longestOnes([1, 1, 0, 0, 1, 1, 1, 0, 1], 2)); // 7
+  console.log(sortedSquares([-4, -1, 0, 3, 10]));
+  // [0, 1, 9, 16, 100]
 
-  console.log(longestOnes([1, 0, 1, 1, 0, 1], 1)); // 4
+  console.log(sortedSquares([-7, -3, 2, 3, 11]));
+  // [4, 9, 9, 49, 121]
 
-  console.log(longestOnes([0, 0, 0, 0], 2)); // 2
-
-  console.log(longestOnes([1, 1, 1, 1], 0)); // 4
-
-  console.log(longestOnes([0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0], 2));
+  console.log(sortedSquares([1, 2, 3, 4]));
+  // [1, 4, 9, 16]
+  console.log(sortedSquares([-12, -11, -5, -1, 0, 3, 10]));
 };
