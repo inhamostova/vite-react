@@ -568,14 +568,12 @@ export const RepeatingJS = () => {
   //   console.log(longestOnes([1, 1, 1, 1], 0)); // 4
   //   console.log(longestOnes([0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0], 2));
   // sortedSquares;
-
   //   function sortedSquares(arr) {
   //     return arr.map((item) => item ** 2).sort((a, b) => a - b);
   //   }
   //   function sortedSquares(arr) {
   //     const res = [];
   //     let j = 0;
-
   //     for (let i = arr.length - 1; i >= j; i -= 1) {
   //       while (arr[j] ** 2 > arr[i] ** 2) {
   //         res.push(arr[j] ** 2);
@@ -585,31 +583,54 @@ export const RepeatingJS = () => {
   //     }
   //     return res.reverse();
   //   }
-  function sortedSquares(arr) {
-    const res = new Array(arr.length);
-    let left = 0;
-    let right = arr.length - 1;
+  // function sortedSquares(arr) {
+  //   const res = new Array(arr.length);
+  //   let left = 0;
+  //   let right = arr.length - 1;
+  //   for (let i = arr.length - 1; i >= 0; i -= 1) {
+  //     if (arr[left] ** 2 > arr[right] ** 2) {
+  //       res[i] = arr[left] ** 2;
+  //       left += 1;
+  //     } else {
+  //       res[i] = arr[right] ** 2;
+  //       right -= 1;
+  //     }
+  //   }
+  //   return res;
+  // }
+  // console.log(sortedSquares([-4, -1, 0, 3, 10]));
+  // // [0, 1, 9, 16, 100]
+  // console.log(sortedSquares([-7, -3, 2, 3, 11]));
+  // // [4, 9, 9, 49, 121]
+  // console.log(sortedSquares([1, 2, 3, 4]));
+  // // [1, 4, 9, 16]
+  // console.log(sortedSquares([-12, -11, -5, -1, 0, 3, 10]));
+  // Задача: removeDuplicates;
 
-    for (let i = arr.length - 1; i >= 0; i -= 1) {
-      if (arr[left] ** 2 > arr[right] ** 2) {
-        res[i] = arr[left] ** 2;
+  function removeDuplicates(arr) {
+    let left = 0;
+
+    if (arr.length === 0) return 0;
+
+    for (let right = 1; right < arr.length; right += 1) {
+      if (arr[left] !== arr[right]) {
+        arr[left + 1] = arr[right];
         left += 1;
-      } else {
-        res[i] = arr[right] ** 2;
-        right -= 1;
       }
     }
 
-    return res;
+    return left + 1;
   }
 
-  console.log(sortedSquares([-4, -1, 0, 3, 10]));
-  // [0, 1, 9, 16, 100]
+  console.log(removeDuplicates([1, 1, 2]));
+  // повертає 2
+  // перші два елементи nums: [1, 2]
 
-  console.log(sortedSquares([-7, -3, 2, 3, 11]));
-  // [4, 9, 9, 49, 121]
+  console.log(removeDuplicates([0, 0, 1, 1, 2, 2, 3]));
+  // повертає 4
+  // перші чотири елементи nums: [0, 1, 2, 3]
 
-  console.log(sortedSquares([1, 2, 3, 4]));
-  // [1, 4, 9, 16]
-  console.log(sortedSquares([-12, -11, -5, -1, 0, 3, 10]));
+  console.log(removeDuplicates([1, 2, 3, 4]));
+  // повертає 4
+  console.log(removeDuplicates([]));
 };
