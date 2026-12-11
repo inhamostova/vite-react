@@ -606,31 +606,44 @@ export const RepeatingJS = () => {
   // // [1, 4, 9, 16]
   // console.log(sortedSquares([-12, -11, -5, -1, 0, 3, 10]));
   // Задача: removeDuplicates;
+  // function removeDuplicates(arr) {
+  //   let left = 0;
+  //   if (arr.length === 0) return 0;
+  //   for (let right = 1; right < arr.length; right += 1) {
+  //     if (arr[left] !== arr[right]) {
+  //       arr[left + 1] = arr[right];
+  //       left += 1;
+  //     }
+  //   }
+  //   return left + 1;
+  // }
+  // console.log(removeDuplicates([1, 1, 2]));
+  // // повертає 2
+  // // перші два елементи nums: [1, 2]
+  // console.log(removeDuplicates([0, 0, 1, 1, 2, 2, 3]));
+  // // повертає 4
+  // // перші чотири елементи nums: [0, 1, 2, 3]
+  // console.log(removeDuplicates([1, 2, 3, 4]));
+  // // повертає 4
+  // console.log(removeDuplicates([]));
+  // задача findPair
 
-  function removeDuplicates(arr) {
-    let left = 0;
+  function findPair(arr, target) {
+    const set = new Set();
 
-    if (arr.length === 0) return 0;
-
-    for (let right = 1; right < arr.length; right += 1) {
-      if (arr[left] !== arr[right]) {
-        arr[left + 1] = arr[right];
-        left += 1;
+    for (let i = 0; i < arr.length; i += 1) {
+      if (set.has(target - arr[i])) {
+        return true;
       }
+      set.add(arr[i]);
     }
 
-    return left + 1;
+    return false;
   }
 
-  console.log(removeDuplicates([1, 1, 2]));
-  // повертає 2
-  // перші два елементи nums: [1, 2]
-
-  console.log(removeDuplicates([0, 0, 1, 1, 2, 2, 3]));
-  // повертає 4
-  // перші чотири елементи nums: [0, 1, 2, 3]
-
-  console.log(removeDuplicates([1, 2, 3, 4]));
-  // повертає 4
-  console.log(removeDuplicates([]));
+  console.log(findPair([1, 2, 4, 6, 8], 10)); // true
+  console.log(findPair([1, 3, 5, 7], 10)); // true
+  console.log(findPair([1, 2, 3, 4], 8)); // false
+  console.log(findPair([3, 3], 6)); // true
+  console.log(findPair([], 5)); // false
 };
