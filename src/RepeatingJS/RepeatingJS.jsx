@@ -627,23 +627,94 @@ export const RepeatingJS = () => {
   // // повертає 4
   // console.log(removeDuplicates([]));
   // задача findPair
+  // function findPair(arr, target) {
+  //   const set = new Set();
+  //   for (let i = 0; i < arr.length; i += 1) {
+  //     if (set.has(target - arr[i])) {
+  //       return true;
+  //     }
+  //     set.add(arr[i]);
+  //   }
+  //   return false;
+  // }
+  // console.log(findPair([1, 2, 4, 6, 8], 10)); // true
+  // console.log(findPair([1, 3, 5, 7], 10)); // true
+  // console.log(findPair([1, 2, 3, 4], 8)); // false
+  // console.log(findPair([3, 3], 6)); // true
+  // console.log(findPair([], 5)); // false
+  // function rangeSum1(x, y) {
+  //   // Your implementation here
+  //   let sum = 0;
+  //   for (let i = y; i >= x; i -= 1) {
+  //     for (let j = x; j <= i; j += 1) {
+  //       sum += j;
+  //     }
+  //   }
+  //   return sum;
+  // }
+  // function createString(x, y, step) {
+  //   // Your implementation here
+  //   let str = `${x}`;
+  //   for (let i = x + step; i <= y; i += step) {
+  //     str += ` ${i}`;
+  //   }
+  //   return str;
+  //   throw new Error("Task not implemented");
+  // }
+  // console.log(createString(0, 20, 5)); // result 0 5 10 15 20
+  // console.log(createString(0, 21, 4)); // result 0 4 8 12 16 20
+  // function rangeSum2(x, y) {
+  //   let res = 0;
+  //   for (let i = x; i <= y; i += 1) {
+  //     res += i;
+  //   }
+  //   return res;
+  // }
+  // console.log(rangeSum2(5, 10)); // result: 45 (5+6+7+8+9+10)
+  // console.log(rangeSum2(0, 6)); // result: 21 (0+1+2+3+4+5+6)
+  // function seriesSum(num) {
+  //   let res = 0;
+  //   for (let i = 1; i <= num; i += 1) {
+  //     res += 1 / i ** 2;
+  //   }
+  //   return res.toFixed(2);
+  // }
+  // console.log(seriesSum(1)); // result:  "1.00"
+  // console.log(seriesSum(5)); // result:  (5 --> 1 + 1/4 + 1/9 + 1/16 + 1/25 --> "1.46")
+  // console.log(seriesSum(0)); // result:  "0.00"
+  // function countDigits(num) {
+  //   let res = 0;
+  //   for (let i = 0; i < String(num).length; i += 1) {
+  //     res += 1;
+  //   }
+  //   return res;
+  // }
+  // console.log(countDigits(123654789)); // result:  9
+  // console.log(countDigits(252525)); // result:  6
+  // console.log(countDigits(0)); // result:  1
+  // Задача: firstUniqueChar;
 
-  function findPair(arr, target) {
-    const set = new Set();
+  function firstUniqueChar(str) {
+    const map = new Map();
 
-    for (let i = 0; i < arr.length; i += 1) {
-      if (set.has(target - arr[i])) {
-        return true;
+    for (let i = 0; i < str.length; i += 1) {
+      if (map.has(str[i])) {
+        map.set(str[i], map.get(str[i]) + 1);
+      } else {
+        map.set(str[i], 1);
       }
-      set.add(arr[i]);
     }
-
-    return false;
+    for (let i = 0; i < str.length; i += 1) {
+      if (map.get(str[i]) === 1) {
+        return i;
+      }
+    }
+    return -1;
   }
 
-  console.log(findPair([1, 2, 4, 6, 8], 10)); // true
-  console.log(findPair([1, 3, 5, 7], 10)); // true
-  console.log(findPair([1, 2, 3, 4], 8)); // false
-  console.log(findPair([3, 3], 6)); // true
-  console.log(findPair([], 5)); // false
+  console.log(firstUniqueChar("leetcode")); // 0
+  console.log(firstUniqueChar("loveleetcode")); // 2
+  console.log(firstUniqueChar("aabb")); // -1
+  console.log(firstUniqueChar("aabbcdd")); // 4
+  console.log(firstUniqueChar("")); // -1
 };
