@@ -693,28 +693,86 @@ export const RepeatingJS = () => {
   // console.log(countDigits(252525)); // result:  6
   // console.log(countDigits(0)); // result:  1
   // Задача: firstUniqueChar;
+  // function firstUniqueChar(str) {
+  //   const map = new Map();
+  //   for (let i = 0; i < str.length; i += 1) {
+  //     if (map.has(str[i])) {
+  //       map.set(str[i], map.get(str[i]) + 1);
+  //     } else {
+  //       map.set(str[i], 1);
+  //     }
+  //   }
+  //   for (let i = 0; i < str.length; i += 1) {
+  //     if (map.get(str[i]) === 1) {
+  //       return i;
+  //     }
+  //   }
+  //   return -1;
+  // }
+  // console.log(firstUniqueChar("leetcode")); // 0
+  // console.log(firstUniqueChar("loveleetcode")); // 2
+  // console.log(firstUniqueChar("aabb")); // -1
+  // console.log(firstUniqueChar("aabbcdd")); // 4
+  // console.log(firstUniqueChar("")); // -1
+  // function backToFront(str, x) {
+  //   if (x > str.length) return str;
+  //   const res = str.slice(str.length - x);
+  //   return `${res}${str}${res}`;
+  // }
+  // console.log(backToFront("hello", 1)); // ohelloo
+  // console.log(backToFront("abc", 3)); // abcabcabc
+  // console.log(backToFront("world", 2)); // ldworldld
+  // console.log(backToFront("world", 20)); // world
+  // function nearest(z, x, y) {
+  //   let res1 = z - x;
+  //   let res2 = z - y;
+  //   res1 = Math.sqrt(res1 ** 2);
+  //   res2 = Math.sqrt(res2 ** 2);
+  //   return res1 > res2 ? y : x;
+  // }
+  // console.log(nearest(100, 22, 122)); // 122;
+  // console.log(nearest(50, 22, 122)); // 22;
+  // function removeDuplicate(arr) {
+  // const map = new Map();
+  // for (let i = 0; i < arr.length; i += 1) {
+  //   map.set(arr[i], 1);
+  // }
+  // return [...map.keys()];
+  //   const res = [];
+  //   for (let i = 0; i < arr.length; i += 1) {
+  //     if (!res.includes(arr[i])) {
+  //       res.push(arr[i]);
+  //     }
+  //   }
+  //   return res;
+  // }
+  // console.log(removeDuplicate([1, 2, 3, 2, 3, 1, 1])); // [1,2,3]
+  // console.log(removeDuplicate(["a", 1, "2", "b", 1, "2", "b"])); // ['a', 1, '2', 'b']
+  // Задача: maxSubarraySum;
 
-  function firstUniqueChar(str) {
-    const map = new Map();
+  function maxSubarraySum(arr) {
+    let currentSum = arr[0];
+    let maxSum = currentSum;
 
-    for (let i = 0; i < str.length; i += 1) {
-      if (map.has(str[i])) {
-        map.set(str[i], map.get(str[i]) + 1);
-      } else {
-        map.set(str[i], 1);
+    for (let right = 1; right < arr.length; right += 1) {
+      currentSum += arr[right];
+      if (currentSum <= arr[right]) {
+        currentSum = arr[right];
       }
+      maxSum = currentSum > maxSum ? currentSum : maxSum;
     }
-    for (let i = 0; i < str.length; i += 1) {
-      if (map.get(str[i]) === 1) {
-        return i;
-      }
-    }
-    return -1;
+    return maxSum;
   }
 
-  console.log(firstUniqueChar("leetcode")); // 0
-  console.log(firstUniqueChar("loveleetcode")); // 2
-  console.log(firstUniqueChar("aabb")); // -1
-  console.log(firstUniqueChar("aabbcdd")); // 4
-  console.log(firstUniqueChar("")); // -1
+  console.log(maxSubarraySum([1, 2, 3, 4, 5]));
+  // 15
+
+  console.log(maxSubarraySum([-2, 1, -3, 4, -1, 2, 1, -5, 4]));
+  // 6
+
+  console.log(maxSubarraySum([-3, -2, -5]));
+  // -2
+
+  console.log(maxSubarraySum([5]));
+  // 5
 };
