@@ -749,30 +749,47 @@ export const RepeatingJS = () => {
   // console.log(removeDuplicate([1, 2, 3, 2, 3, 1, 1])); // [1,2,3]
   // console.log(removeDuplicate(["a", 1, "2", "b", 1, "2", "b"])); // ['a', 1, '2', 'b']
   // Задача: maxSubarraySum;
+  // function maxSubarraySum(arr) {
+  //   let currentSum = arr[0];
+  //   let maxSum = currentSum;
+  //   for (let right = 1; right < arr.length; right += 1) {
+  //     currentSum += arr[right];
+  //     if (currentSum <= arr[right]) {
+  //       currentSum = arr[right];
+  //     }
+  //     maxSum = currentSum > maxSum ? currentSum : maxSum;
+  //   }
+  //   return maxSum;
+  // }
+  // console.log(maxSubarraySum([1, 2, 3, 4, 5]));
+  // // 15
+  // console.log(maxSubarraySum([-2, 1, -3, 4, -1, 2, 1, -5, 4]));
+  // // 6
+  // console.log(maxSubarraySum([-3, -2, -5]));
+  // // -2
+  // console.log(maxSubarraySum([5]));
+  // 5
+  // Задача: isSubsequence;
 
-  function maxSubarraySum(arr) {
-    let currentSum = arr[0];
-    let maxSum = currentSum;
-
-    for (let right = 1; right < arr.length; right += 1) {
-      currentSum += arr[right];
-      if (currentSum <= arr[right]) {
-        currentSum = arr[right];
+  function isSubsequence(s, t) {
+    let j = 0;
+    for (let i = 0; i < t.length; i += 1) {
+      if (s[j] === t[i]) {
+        j += 1;
       }
-      maxSum = currentSum > maxSum ? currentSum : maxSum;
     }
-    return maxSum;
+    return j === s.length;
   }
 
-  console.log(maxSubarraySum([1, 2, 3, 4, 5]));
-  // 15
+  console.log(isSubsequence("abc", "ahbgdc"));
+  // true
 
-  console.log(maxSubarraySum([-2, 1, -3, 4, -1, 2, 1, -5, 4]));
-  // 6
+  console.log(isSubsequence("axc", "ahbgdc"));
+  // false
 
-  console.log(maxSubarraySum([-3, -2, -5]));
-  // -2
+  console.log(isSubsequence("", "ahbgdc"));
+  // true
 
-  console.log(maxSubarraySum([5]));
-  // 5
+  console.log(isSubsequence("ace", "abcde"));
+  // true
 };
