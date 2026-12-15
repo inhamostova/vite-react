@@ -770,26 +770,48 @@ export const RepeatingJS = () => {
   // console.log(maxSubarraySum([5]));
   // 5
   // Задача: isSubsequence;
+  // function isSubsequence(s, t) {
+  //   let j = 0;
+  //   for (let i = 0; i < t.length; i += 1) {
+  //     if (s[j] === t[i]) {
+  //       j += 1;
+  //     }
+  //   }
+  //   return j === s.length;
+  // }
+  // console.log(isSubsequence("abc", "ahbgdc"));
+  // // true
+  // console.log(isSubsequence("axc", "ahbgdc"));
+  // // false
+  // console.log(isSubsequence("", "ahbgdc"));
+  // // true
+  // console.log(isSubsequence("ace", "abcde"));
+  // true
+  // Задача: pivotIndex;
 
-  function isSubsequence(s, t) {
-    let j = 0;
-    for (let i = 0; i < t.length; i += 1) {
-      if (s[j] === t[i]) {
-        j += 1;
+  function pivotIndex(nums) {
+    let total = 0;
+    for (let i = 0; i < nums.length; i += 1) {
+      total += nums[i];
+    }
+    let leftSum = 0;
+    for (let i = 0; i < nums.length; i += 1) {
+      let rightSum = total - leftSum - nums[i];
+      if (rightSum === leftSum) {
+        return i;
+      } else {
+        leftSum += nums[i];
       }
     }
-    return j === s.length;
+    return -1;
   }
 
-  console.log(isSubsequence("abc", "ahbgdc"));
-  // true
+  console.log(pivotIndex([1, 7, 3, 6, 5, 6]));
+  // 3
 
-  console.log(isSubsequence("axc", "ahbgdc"));
-  // false
+  console.log(pivotIndex([1, 2, 3]));
+  // -1
 
-  console.log(isSubsequence("", "ahbgdc"));
-  // true
-
-  console.log(isSubsequence("ace", "abcde"));
-  // true
+  console.log(pivotIndex([2, 1, -1]));
+  // 0
 };
